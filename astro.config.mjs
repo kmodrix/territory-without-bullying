@@ -1,5 +1,10 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
 
-// https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  output: 'static',
+  site: 'https://твой_логин.gitlab.io/territory-without-bullying', // Замени на свой URL
+  // Включи оптимизацию изображений
+  image: {
+    domains: [],
+  },
+});
