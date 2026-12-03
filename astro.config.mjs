@@ -2,6 +2,6 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://kmodrift.gitlab.io',
-  base: '/territory-without-bullying/',
+  site: 'https://territory-without-bullying-9370d8.gitlab.io',
+  base: '/',
 });
