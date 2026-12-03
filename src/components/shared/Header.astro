@@ -1,0 +1,195 @@
+---
+import logoUrl from '../../assets/.img/Оранжевый логотип с белой звездой.svg?url';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const navItems = [
+  { href: '/', label: 'Главная' },
+  { href: '/what-is-bullying/', label: 'Что такое буллинг' },
+  { href: '/recognize/', label: 'Распознать' },
+  { href: '/what-to-do/', label: 'Что делать' },
+  { href: '/get-help/', label: 'Помощь' },
+];
+---
+
+<header class="site-header">
+  <nav class="navbar navbar-expand-xl" aria-label="Основная навигация">
+    <div class="container-custom">
+      <a class="navbar-brand" href="/">
+        <img class="brand-logo" src={logoUrl} width="56" height="56" alt="" />
+        <span class="brand-name">Территория без буллинга</span>
+      </a>
+      
+      <button 
+        class="navbar-toggler" 
+        type="button" 
+        data-bs-toggle="collapse" 
+        data-bs-target="#mainNav"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Открыть меню"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-3">
+          {navItems.map((item) => (
+            <li class="nav-item">
+              <a 
+                class={`nav-link ${currentPath === item.href ? 'active' : ''}`}
+                href={item.href}
+                aria-current={currentPath === item.href ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+          <li class="nav-item mt-2 mt-xl-0">
+            <a class="btn btn-help" href="/get-help/">Нужна помощь</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-border-dark);
+  }
+
+  .navbar {
+    padding: var(--space-2) 0;
+  }
+
+  .navbar > .container-custom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--space-3);
+    width: 100%;
+  }
+
+  .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--fs-ui);
+    line-height: 1.25;
+    color: var(--color-ink);
+    text-decoration: none;
+    white-space: normal;
+  }
+
+  .navbar-brand:hover {
+    color: var(--color-ink);
+  }
+
+  .brand-logo {
+    display: block;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+  }
+
+  .brand-name {
+    max-width: 175px;
+    text-wrap: balance;
+  }
+
+  .navbar-toggler {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .nav-link {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: var(--fs-ui);
+    color: var(--color-charcoal) !important;
+    text-decoration: none;
+    padding: var(--space-2) 0 !important;
+    position: relative;
+    transition: color var(--duration-fast) ease;
+  }
+
+  .nav-link:hover {
+    color: var(--color-accent-ochre) !important;
+  }
+
+  .nav-link.active {
+    color: var(--color-accent-ochre) !important;
+  }
+
+  .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--color-accent-ochre);
+  }
+
+  .btn-help {
+    background: var(--color-ink);
+    color: var(--color-white) !important;
+    border: 2px solid var(--color-accent-ochre);
+    border-radius: var(--radius-xl);
+    padding: 10px 20px;
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: var(--fs-ui);
+    text-decoration: none;
+    min-height: 44px;
+    min-width: 44px;
+    transition: all var(--duration-fast) ease;
+  }
+
+  .btn-help:hover {
+    background: var(--color-accent-ochre);
+    color: var(--color-white) !important;
+  }
+
+  @media (max-width: 1199px) {
+    .navbar-collapse {
+      flex-basis: 100%;
+      padding-top: var(--space-3);
+    }
+    .nav-link.active::after {
+      display: none;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .navbar-brand {
+      gap: var(--space-1);
+      font-size: 14px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+    }
+
+    .brand-name {
+      max-width: 155px;
+    }
+  }
+</style>

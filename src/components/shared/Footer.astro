@@ -1,0 +1,241 @@
+---
+import logoUrl from '../../assets/.img/Оранжевый логотип с белой звездой.svg?url';
+
+const navItems = [
+  { href: '/what-is-bullying/', label: 'Что такое буллинг', description: 'Где проходит граница' },
+  { href: '/recognize/', label: 'Распознать', description: 'Признаки и самопроверка' },
+  { href: '/what-to-do/', label: 'Что делать', description: 'Шаги для разных ситуаций' },
+  { href: '/get-help/', label: 'Получить помощь', description: 'Контакты и поддержка' },
+];
+---
+
+<footer class="site-footer">
+  <div class="container-custom">
+    <div class="footer-content">
+      <div class="footer-about">
+        <a class="footer-brand" href="/">
+          <img class="footer-logo" src={logoUrl} width="64" height="64" alt="" loading="lazy" />
+          <span>Территория<br />без буллинга</span>
+        </a>
+        <p class="footer-desc">
+          Место, где можно разобраться, что происходит, и выбрать следующий шаг.
+          Не нужно справляться в одиночку.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-labelledby="footer-nav-title">
+        <h2 id="footer-nav-title">Разобраться и действовать</h2>
+        <ul class="footer-links">
+          {navItems.map((item) => (
+            <li>
+              <a href={item.href} aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>
+                <span class="footer-link-title">{item.label}</span>
+                <span class="footer-link-desc">{item.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <a href="/get-help/#privacy" class="footer-privacy">Политика конфиденциальности</a>
+      <p class="footer-notice">Не экстренная служба. При угрозе жизни — <a href="tel:112">112</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    border-top: 1px solid var(--color-border-dark);
+    padding: var(--space-6) 0 var(--space-4);
+    margin-top: var(--space-7);
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: var(--space-7);
+    padding-bottom: var(--space-6);
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 1.15;
+    text-decoration: none;
+  }
+
+  .footer-logo {
+    display: block;
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+  }
+
+  .footer-desc {
+    max-width: 36ch;
+    margin: var(--space-4) 0 0;
+    font-size: var(--fs-ui);
+    line-height: 1.65;
+    color: var(--color-charcoal);
+  }
+
+  .footer-nav h2 {
+    margin: 0 0 var(--space-2);
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 800;
+  }
+
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-links li {
+    min-width: 0;
+  }
+
+  .footer-links a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    height: 100%;
+    min-height: 88px;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border-dark);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: border-color var(--duration-fast) ease;
+  }
+
+  .footer-link-title {
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 800;
+    line-height: 1.4;
+    transition: color var(--duration-fast) ease;
+  }
+
+  .footer-link-desc {
+    font-size: var(--fs-caption);
+    line-height: 1.5;
+    color: var(--color-charcoal);
+  }
+
+  .footer-links a:hover,
+  .footer-links a[aria-current='page'] {
+    border-bottom-color: var(--color-accent-ochre);
+  }
+
+  .footer-links a:hover .footer-link-title,
+  .footer-links a:focus-visible .footer-link-title {
+    color: var(--color-accent-ochre);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .footer-links a[aria-current='page'] .footer-link-title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3) var(--space-5);
+    border-top: 1px solid var(--color-border-dark);
+    padding-top: var(--space-4);
+    font-size: var(--fs-caption);
+    line-height: 1.6;
+  }
+
+  .footer-privacy,
+  .footer-notice a {
+    color: var(--color-charcoal);
+    text-underline-offset: 3px;
+  }
+
+  .footer-privacy:hover,
+  .footer-notice a:hover {
+    color: var(--color-ink);
+  }
+
+  .footer-notice {
+    margin: 0;
+    color: var(--color-charcoal);
+  }
+
+  .footer-notice a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 4px;
+    font-weight: 700;
+  }
+
+  .footer-privacy {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (max-width: 767px) {
+    .footer-content {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+      padding-bottom: var(--space-5);
+    }
+
+    .footer-desc {
+      max-width: 48ch;
+      margin-top: var(--space-3);
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      gap: var(--space-1);
+      padding-top: var(--space-3);
+    }
+  }
+
+  @media (max-width: 479px) {
+    .site-footer {
+      padding-top: var(--space-5);
+    }
+
+    .footer-brand {
+      font-size: 22px;
+    }
+
+    .footer-logo {
+      width: 56px;
+      height: 56px;
+    }
+
+    .footer-links {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-links a {
+      min-height: 80px;
+    }
+  }
+</style>

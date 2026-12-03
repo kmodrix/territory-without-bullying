@@ -1,0 +1,758 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const questions = [
+  {
+    title: 'В классе каждый день прячут чужой рюкзак и мешают его забрать. Что здесь происходит?',
+    options: ['Разовый спор о вещах', 'Физическая травля', 'Дружеская игра, даже если человеку неприятно', 'Ссора из-за разных мнений'],
+    correctIndex: 1,
+  },
+  {
+    title: 'Одноклассника постоянно называют обидным прозвищем. Он просит перестать, но это продолжается. Что это?',
+    options: ['Обычный обмен мнениями', 'Шутка, которую нужно терпеть', 'Вербальная травля', 'Спор о правилах'],
+    correctIndex: 2,
+  },
+  {
+    title: 'Группа регулярно договаривается не брать одного человека в общие игры и убеждает остальных не общаться с ним. Как это назвать?',
+    options: ['Социальная травля', 'Любая дружба выглядит так', 'Разовая ссора', 'Физическая травля'],
+    correctIndex: 0,
+  },
+  {
+    title: 'Вы с другом поспорили о правилах игры. Оба можете высказаться, угроз и унижений нет. Что точнее описывает ситуацию?',
+    options: ['Кибербуллинг', 'Травля, потому что вы не согласны', 'Социальная травля', 'Конфликт интересов'],
+    correctIndex: 3,
+  },
+  {
+    title: 'В чате снова публикуют унизительные мемы с твоим фото и присылают угрозы. Какой следующий шаг безопаснее?',
+    options: ['Встретиться с теми, кто угрожает, без других людей', 'Если безопасно, сохранить доказательства и обратиться к взрослому, которому доверяешь', 'Ответить угрозами', 'Ничего не говорить, пока это не случится ещё много раз'],
+    correctIndex: 1,
+  },
+];
+
+const results = [
+  {
+    min: 0,
+    max: 1,
+    title: 'Начни с понятных примеров',
+    recommendation: 'Некоторые ситуации легко перепутать. Перечитай примеры видов травли и сравнение с конфликтом. Потом можешь попробовать снова, без спешки.',
+  },
+  {
+    min: 2,
+    max: 3,
+    title: 'Посмотри на ситуацию целиком',
+    recommendation: 'Ты уже замечаешь часть признаков. Обрати внимание на повторяемость и неравенство сил: может ли человек безопасно возразить и остановить происходящее?',
+  },
+  {
+    min: 4,
+    max: 4,
+    title: 'Ты замечаешь важные различия',
+    recommendation: 'Большинство примеров тебе удалось распознать. Закрепи это с помощью чек-листа ниже. Если что-то знакомо, подумай, с кем из взрослых тебе безопасно поговорить.',
+  },
+  {
+    min: 5,
+    max: 5,
+    title: 'Ты разобрался во всех примерах',
+    recommendation: 'Ты различаешь виды травли и безопасный следующий шаг. Если замечаешь похожее рядом, поддержи человека и предложи вместе обратиться к взрослому. Не вмешивайся, если это опасно.',
+  },
+];
+
+const signs = [
+  { id: 'insults', text: 'Меня регулярно оскорбляют или называют обидным прозвищем.' },
+  { id: 'unwanted-jokes', text: 'Надо мной продолжают смеяться, хотя я прошу перестать.' },
+  { id: 'exclusion', text: 'Меня намеренно и постоянно исключают из общих дел или чатов.' },
+  { id: 'rumours', text: 'Обо мне распространяют слухи или убеждают других со мной не общаться.' },
+  { id: 'physical-harm', text: 'Меня толкают, бьют или мешают мне уйти.' },
+  { id: 'belongings', text: 'Мои вещи прячут, отбирают или специально портят.' },
+  { id: 'online-harassment', text: 'В сети публикуют унизительные материалы обо мне или рассылают их другим.' },
+  { id: 'threats', text: 'Мне угрожают или заставляют делать то, чего я не хочу.' },
+  { id: 'fear', text: 'Я боюсь идти в школу или открывать чат из-за того, как со мной обращаются.' },
+  { id: 'power-imbalance', text: 'Мне трудно остановить нападки: против меня группа или человек, у которого больше власти.' },
+];
+---
+
+<Layout
+  title="Распознать"
+  description="Пять учебных ситуаций и чек-лист признаков травли. Без диагнозов и отправки ответов на сервер."
+>
+  <div class="recognize-page" data-recognize>
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="container-custom">
+        <h1 id="page-title">Распознать ситуацию</h1>
+        <p class="intro-text">
+          Попробуй разобраться в пяти примерах и узнай, на что обращать внимание.
+          Если что-то знакомо тебе, чек-лист поможет подготовиться к разговору со взрослым, которому ты доверяешь.
+        </p>
+      </div>
+    </section>
+
+    <section class="quiz-section reveal-section" aria-labelledby="quiz-title" data-reveal>
+      <div class="container-custom">
+        <div class="section-intro">
+          <h2 id="quiz-title">Определи тип буллинга</h2>
+          <p>Пять ситуаций, без таймера. За каждый верный ответ один балл.</p>
+          <p class="privacy-text">Личные данные не нужны. Ответы теста не сохраняются и не отправляются на сервер.</p>
+        </div>
+
+        <noscript>
+          <p class="fallback-note">
+            Для теста нужен JavaScript. Ты можешь прочитать
+            <a href="/what-is-bullying/">о видах буллинга</a> или воспользоваться чек-листом ниже.
+          </p>
+        </noscript>
+
+        <div class="quiz-panel">
+          <form data-quiz-form hidden aria-labelledby="quiz-title">
+            <div class="progress-heading">
+              <p data-question-count>Вопрос 1 из {questions.length}</p>
+              <span>Выбери один ответ</span>
+            </div>
+            <div
+              class="quiz-progress"
+              role="progressbar"
+              aria-label="Прогресс теста"
+              aria-valuemin="0"
+              aria-valuemax={questions.length}
+              aria-valuenow="1"
+              aria-valuetext={`Вопрос 1 из ${questions.length}`}
+              data-quiz-progress
+            >
+              <div class="quiz-progress-fill" data-progress-fill style={`width: ${100 / questions.length}%`}></div>
+            </div>
+
+            {questions.map((question, questionIndex) => (
+              <fieldset data-question data-correct-index={question.correctIndex} hidden={questionIndex !== 0}>
+                <legend tabindex="-1">{question.title}</legend>
+                <div class="quiz-options">
+                  {question.options.map((option, optionIndex) => (
+                    <label class="option-label">
+                      <input
+                        class="option-input"
+                        type="radio"
+                        name={`question-${questionIndex}`}
+                        value={optionIndex}
+                        autocomplete="off"
+                      />
+                      <span class="option-button">
+                        <span class="option-marker" aria-hidden="true"></span>
+                        <span>{option}</span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+
+            <div class="quiz-actions">
+              <button class="button button-secondary" type="button" data-quiz-back hidden>Назад</button>
+              <button class="button button-primary" type="submit" data-quiz-next disabled>Дальше</button>
+            </div>
+          </form>
+
+          <div class="quiz-result" data-quiz-result hidden>
+            <p class="result-score" data-result-score></p>
+            {results.map((result) => (
+              <div data-result-variant data-min={result.min} data-max={result.max} hidden>
+                <h3 tabindex="-1">{result.title}</h3>
+                <p>{result.recommendation}</p>
+              </div>
+            ))}
+            <p class="result-note">
+              Это результат учебного теста, а не оценка твоей ситуации.
+              За помощью можно обратиться при любом результате даже после одного случая угроз или насилия.
+            </p>
+            <div class="result-actions">
+              <button class="button button-primary" type="button" data-quiz-restart>Пройти заново</button>
+              <a href="/what-is-bullying/">Посмотреть примеры травли</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="checklist-section reveal-section" aria-labelledby="checklist-title" data-reveal>
+      <div class="container-custom checklist-layout">
+        <div class="checklist-intro">
+          <h2 id="checklist-title">Что тебе знакомо?</h2>
+          <p id="checklist-description">
+            Отметь то, с чем сталкиваешься. Это не диагноз и не шкала опасности: даже один пункт это повод поговорить о том, что тебя тревожит.
+          </p>
+          <p class="privacy-text" id="checklist-privacy">
+            С JavaScript отметки сохраняются в этом браузере. Их могут увидеть другие люди, которые пользуются устройством.
+            Не отмечай пункты на общем устройстве, если это небезопасно.
+          </p>
+          <noscript>
+            <p class="fallback-note">Без JavaScript список доступен, но отметки не сохраняются при перезагрузке.</p>
+          </noscript>
+        </div>
+
+        <div class="checklist-panel" data-checklist>
+          <fieldset aria-describedby="checklist-description checklist-privacy">
+            <legend class="visually-hidden">Признаки, с которыми ты сталкиваешься</legend>
+            <ul class="signs-list">
+              {signs.map((sign) => (
+                <li>
+                  <label class="sign-label">
+                    <input type="checkbox" value={sign.id} data-sign autocomplete="off" />
+                    <span>{sign.text}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </fieldset>
+          <div class="checklist-actions">
+            <button class="button button-secondary" type="button" data-checklist-clear hidden>Очистить всё</button>
+            <p class="storage-status" role="status" aria-live="polite" data-storage-status></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const page = document.querySelector<HTMLElement>('[data-recognize]');
+
+  if (page) {
+    const form = page.querySelector<HTMLFormElement>('[data-quiz-form]')!;
+    const questions = Array.from(form.querySelectorAll<HTMLFieldSetElement>('[data-question]'));
+    const nextButton = form.querySelector<HTMLButtonElement>('[data-quiz-next]')!;
+    const backButton = form.querySelector<HTMLButtonElement>('[data-quiz-back]')!;
+    const progress = form.querySelector<HTMLElement>('[data-quiz-progress]')!;
+    const progressFill = form.querySelector<HTMLElement>('[data-progress-fill]')!;
+    const questionCount = form.querySelector<HTMLElement>('[data-question-count]')!;
+    const result = page.querySelector<HTMLElement>('[data-quiz-result]')!;
+    const resultScore = result.querySelector<HTMLElement>('[data-result-score]')!;
+    const variants = Array.from(result.querySelectorAll<HTMLElement>('[data-result-variant]'));
+    const restartButton = result.querySelector<HTMLButtonElement>('[data-quiz-restart]')!;
+    const answers: (number | null)[] = questions.map(() => null);
+    let currentQuestion = 0;
+
+    function showQuestion(moveFocus = true) {
+      questions.forEach((question, index) => {
+        question.hidden = index !== currentQuestion;
+      });
+      const number = currentQuestion + 1;
+      const label = `Вопрос ${number} из ${questions.length}`;
+      questionCount.textContent = label;
+      progress.setAttribute('aria-valuenow', String(number));
+      progress.setAttribute('aria-valuetext', label);
+      progressFill.style.width = `${(number / questions.length) * 100}%`;
+      nextButton.textContent = number === questions.length ? 'Посмотреть результат' : 'Дальше';
+      nextButton.disabled = answers[currentQuestion] === null;
+      backButton.hidden = currentQuestion === 0;
+      if (moveFocus) {
+        questions[currentQuestion].querySelector('legend')?.focus({ preventScroll: true });
+      }
+    }
+
+    function showResult() {
+      const score = questions.reduce((total, question, index) => (
+        total + (answers[index] === Number(question.dataset.correctIndex) ? 1 : 0)
+      ), 0);
+      resultScore.textContent = `Верных ответов: ${score} из ${questions.length}`;
+      variants.forEach((variant) => {
+        variant.hidden = score < Number(variant.dataset.min) || score > Number(variant.dataset.max);
+      });
+      form.hidden = true;
+      result.hidden = false;
+      result.querySelector<HTMLElement>('[data-result-variant]:not([hidden]) h3')?.focus({ preventScroll: true });
+    }
+
+    form.addEventListener('change', (event) => {
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement) || input.type !== 'radio') return;
+      if (!questions[currentQuestion].contains(input)) return;
+      answers[currentQuestion] = Number(input.value);
+      nextButton.disabled = false;
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (answers[currentQuestion] === null) return;
+      if (currentQuestion === questions.length - 1) {
+        showResult();
+      } else {
+        currentQuestion += 1;
+        showQuestion();
+      }
+    });
+
+    backButton.addEventListener('click', () => {
+      if (currentQuestion === 0) return;
+      currentQuestion -= 1;
+      showQuestion();
+    });
+
+    restartButton.addEventListener('click', () => {
+      form.reset();
+      answers.fill(null);
+      currentQuestion = 0;
+      result.hidden = true;
+      variants.forEach((variant) => { variant.hidden = true; });
+      resultScore.textContent = '';
+      form.hidden = false;
+      showQuestion();
+    });
+
+    form.reset();
+    form.hidden = false;
+    showQuestion(false);
+
+    const storageKey = 'bullying-checklist';
+    const checklist = page.querySelector<HTMLElement>('[data-checklist]')!;
+    const checkboxes = Array.from(checklist.querySelectorAll<HTMLInputElement>('[data-sign]'));
+    const clearButton = checklist.querySelector<HTMLButtonElement>('[data-checklist-clear]')!;
+    const storageStatus = checklist.querySelector<HTMLElement>('[data-storage-status]')!;
+
+    checkboxes.forEach((checkbox) => { checkbox.checked = false; });
+    try {
+      const stored = localStorage.getItem(storageKey);
+      if (stored !== null) {
+        const saved: unknown = JSON.parse(stored);
+        if (!Array.isArray(saved) || !saved.every((id) => typeof id === 'string')) {
+          throw new Error('Invalid checklist data');
+        }
+        const selected = new Set(saved);
+        checkboxes.forEach((checkbox) => { checkbox.checked = selected.has(checkbox.value); });
+        storageStatus.textContent = 'Сохранённые отметки восстановлены.';
+      }
+    } catch {
+      storageStatus.textContent = 'Не удалось восстановить отметки. Список можно использовать без сохранения.';
+    }
+
+    checklist.addEventListener('change', (event) => {
+      if (!(event.target instanceof HTMLInputElement) || !event.target.matches('[data-sign]')) return;
+      const selected = checkboxes.filter((checkbox) => checkbox.checked).map((checkbox) => checkbox.value);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(selected));
+        storageStatus.textContent = 'Отметки сохранены только в этом браузере.';
+      } catch {
+        storageStatus.textContent = 'Браузер не разрешил сохранение. Отметки останутся только до перезагрузки.';
+      }
+    });
+
+    clearButton.addEventListener('click', () => {
+      checkboxes.forEach((checkbox) => { checkbox.checked = false; });
+      try {
+        localStorage.removeItem(storageKey);
+        storageStatus.textContent = 'Все отметки и сохранённый список удалены.';
+      } catch {
+        storageStatus.textContent = 'Отметки сняты. Сохранённые данные недоступны: удали их через настройки браузера.';
+      }
+    });
+    clearButton.hidden = false;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if ('IntersectionObserver' in window && !reducedMotion.matches) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.remove('reveal-pending');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.05 });
+      page.querySelectorAll<HTMLElement>('[data-reveal]').forEach((section) => {
+        section.classList.add('reveal-pending');
+        observer.observe(section);
+      });
+    }
+  }
+</script>
+
+<style>
+  .recognize-page {
+    color: var(--color-ink);
+    background: var(--color-white);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: var(--lh-normal);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: var(--lh-tight);
+    text-wrap: balance;
+  }
+
+  h1 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--fs-h1);
+  }
+
+  h2 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--fs-h2);
+  }
+
+  h3 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--fs-h3);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: var(--color-ink);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .page-intro {
+    padding: var(--space-8) 0 var(--space-6);
+  }
+
+  .intro-text {
+    max-width: 64ch;
+    font-size: clamp(18px, 2vw, 20px);
+  }
+
+  .quiz-section {
+    padding: var(--space-4) 0 var(--space-8);
+  }
+
+  .section-intro {
+    max-width: 70ch;
+    margin-bottom: var(--space-5);
+  }
+
+  .privacy-text {
+    margin-top: var(--space-3);
+    color: var(--color-charcoal);
+    font-size: var(--fs-ui);
+  }
+
+  .quiz-panel {
+    max-width: 840px;
+    padding: var(--space-5);
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-md);
+  }
+
+  .quiz-panel:not(:has(form:not([hidden]), .quiz-result:not([hidden]))) {
+    display: none;
+  }
+
+  .progress-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
+    margin-bottom: var(--space-2);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+  }
+
+  .progress-heading p {
+    font-weight: 800;
+  }
+
+  .progress-heading span {
+    color: var(--color-charcoal);
+  }
+
+  .quiz-progress {
+    height: 8px;
+    margin-bottom: var(--space-5);
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: var(--color-cream);
+  }
+
+  .quiz-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-accent-ochre);
+    transition: width var(--duration-slow) ease;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    float: none;
+    width: 100%;
+    margin-bottom: var(--space-4);
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  legend:focus,
+  .quiz-result h3:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .quiz-options {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .option-label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .option-input {
+    position: absolute;
+    top: 50%;
+    left: var(--space-3);
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .option-button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 56px;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-sm);
+    color: var(--color-ink);
+    background: var(--color-white);
+    transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+  }
+
+  .option-marker {
+    display: grid;
+    flex: 0 0 20px;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--color-ink);
+    border-radius: 50%;
+  }
+
+  .option-input:checked + .option-button {
+    border-color: var(--color-ink);
+    background: var(--color-accent-ochre);
+  }
+
+  .option-input:checked + .option-button .option-marker::after {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-ink);
+    content: '';
+  }
+
+  .option-input:focus-visible {
+    box-shadow: none;
+  }
+
+  .option-input:focus-visible + .option-button {
+    outline: 2px solid var(--color-focus-blue);
+    outline-offset: 3px;
+  }
+
+  .option-label:hover .option-button {
+    border-color: var(--color-ink);
+  }
+
+  .quiz-actions,
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  .quiz-actions {
+    justify-content: flex-end;
+  }
+
+  .quiz-actions .button-secondary {
+    margin-right: auto;
+  }
+
+  .button {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-xl);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 700;
+    line-height: var(--lh-normal);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+  }
+
+  .button-primary {
+    color: var(--color-white);
+    background: var(--color-ink);
+  }
+
+  .button-primary:hover:not(:disabled) {
+    background: var(--color-charcoal);
+  }
+
+  .button-secondary {
+    color: var(--color-ink);
+    background: var(--color-white);
+  }
+
+  .button-secondary:hover {
+    background: var(--color-cream);
+  }
+
+  .button:disabled {
+    color: var(--color-charcoal);
+    background: var(--color-cream);
+    border-color: var(--color-border-dark);
+    cursor: not-allowed;
+  }
+
+  .result-score {
+    margin-bottom: var(--space-4);
+    font-family: var(--font-ui);
+    font-weight: 800;
+  }
+
+  .result-note {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-dark);
+    color: var(--color-charcoal);
+    font-size: var(--fs-ui);
+  }
+
+  .checklist-section {
+    padding: var(--space-7) 0;
+    background: var(--color-cream);
+  }
+
+  .checklist-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .signs-list {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sign-label {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    min-height: 44px;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    cursor: pointer;
+  }
+
+  .sign-label input {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    accent-color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .sign-label:hover,
+  .sign-label:has(input:checked) {
+    border-color: var(--color-ink);
+  }
+
+  .checklist-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .storage-status {
+    color: var(--color-charcoal);
+    font-size: var(--fs-ui);
+  }
+
+  .fallback-note {
+    margin: var(--space-4) 0;
+    padding: var(--space-3);
+    border-left: 3px solid var(--color-ink);
+    background: var(--color-cream);
+  }
+
+  .reveal-section {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity var(--duration-hero) ease, transform var(--duration-hero) ease;
+  }
+
+  .reveal-pending:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  @media (max-width: 991px) {
+    .checklist-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+  }
+
+  @media (max-width: 639px) {
+    .page-intro {
+      padding: var(--space-6) 0 var(--space-5);
+    }
+
+    .quiz-section {
+      padding-bottom: var(--space-6);
+    }
+
+    .quiz-panel {
+      padding: var(--space-4) var(--space-3);
+    }
+
+    .checklist-section {
+      padding: var(--space-6) 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-section,
+    .reveal-pending:not(:focus-within) {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .quiz-progress-fill,
+    .option-button,
+    .button {
+      transition: none;
+    }
+  }
+</style>

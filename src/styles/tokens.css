@@ -1,0 +1,64 @@
+:root {
+  /* === Цвета === */
+  --color-ink: #111111;
+  --color-black: #000000;
+  --color-charcoal: #333333;
+  --color-white: #FFFFFF;
+  --color-cream: #F7F7F7;
+  --color-accent-ochre: #CC752A;
+  --color-focus-blue: #0038FF;
+  --color-border-dark: rgba(0, 0, 0, 0.15);
+  --color-border-light: rgba(255, 255, 255, 0.5);
+  --color-surface-white-30: rgba(255, 255, 255, 0.3);
+
+  /* === Переопределение Bootstrap === */
+  --bs-primary: var(--color-accent-ochre);
+  --bs-dark: var(--color-ink);
+  --bs-body-bg: var(--color-white);
+  --bs-body-color: var(--color-charcoal);
+  --bs-font-sans-serif: 'Nunito Sans', sans-serif;
+
+  /* === Spacing (шкала из плана) === */
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 80px;
+
+  /* === Радиусы === */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-xl: 32px;
+  --radius-pill: 100px;
+
+  /* === Focus ring === */
+  --ring-focus: 0 0 0 4px var(--color-focus-blue);
+
+  /* === Типографика (type-scale) === */
+  --font-display: 'Nunito Sans', sans-serif;
+  --font-body: 'Lato', sans-serif;
+  --font-ui: 'Nunito Sans', sans-serif;
+
+  --fs-display: clamp(40px, 6vw, 84px);
+  --fs-h1: clamp(36px, 5vw, 56px);
+  --fs-h2: clamp(28px, 4vw, 48px);
+  --fs-h3: clamp(24px, 3vw, 32px);
+  --fs-body: 18px;
+  --fs-ui: 16px;
+  --fs-caption: 14px;
+
+  --lh-tight: 1.1;
+  --lh-normal: 1.5;
+
+  /* === Контейнер === */
+  --container-max: 1200px;
+
+  /* === Анимации === */
+  --duration-fast: 160ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-hero: 450ms;
+}

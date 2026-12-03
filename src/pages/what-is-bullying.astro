@@ -1,0 +1,387 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const bullyingTypes = [
+  {
+    title: 'Физический',
+    description: 'Тебя толкают, бьют или специально портят твои вещи. Например, снова прячут рюкзак и не дают его забрать.',
+    icon: [
+      'M16 26V11a3 3 0 0 1 6 0v11',
+      'M22 22V8a3 3 0 0 1 6 0v14',
+      'M28 22V11a3 3 0 0 1 6 0v13',
+      'M34 24v-7a3 3 0 0 1 6 0v13c0 9-5 14-13 14h-2c-4 0-7-2-10-6L8 28a3 3 0 0 1 4-4l8 8',
+    ],
+  },
+  {
+    title: 'Вербальный',
+    description: 'Тебя регулярно оскорбляют, унижают или запугивают словами. Например, каждый день называют обидным прозвищем, хотя ты просишь перестать.',
+    icon: [
+      'M39 8H9a5 5 0 0 0-5 5v19a5 5 0 0 0 5 5h4v8l10-8h16a5 5 0 0 0 5-5V13a5 5 0 0 0-5-5Z',
+      'M14 18h20M14 26h13',
+    ],
+  },
+  {
+    title: 'Социальный',
+    description: 'Тебя намеренно исключают из компании или распространяют о тебе слухи. Например, постоянно договариваются не брать тебя в общие игры.',
+    icon: [
+      'M14 18a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z',
+      'M4 37v-5a10 10 0 0 1 20 0v5',
+      'M35 18a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z',
+      'M29 24a10 10 0 0 1 16 8v5',
+      'M28 7v34',
+    ],
+  },
+  {
+    title: 'Кибербуллинг',
+    description: 'Тебя травят в чатах, соцсетях или онлайн-играх. Например, снова рассылают унизительный мем с твоим фото без твоего согласия.',
+    icon: [
+      'M28 5H12a4 4 0 0 0-4 4v30a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4v-7',
+      'M15 10h10M18 37h4',
+      'M40 13H26a4 4 0 0 0-4 4v7a4 4 0 0 0 4 4h8l6 5v-5a4 4 0 0 0 4-4v-7a4 4 0 0 0-4-4Z',
+      'M33 18v3M33 24h.01',
+    ],
+  },
+];
+
+const comparisons = [
+  {
+    title: 'Буллинг',
+    summary: 'Систематическая травля',
+    features: [
+      { label: 'Повторяемость', text: 'Нападки повторяются. В сети одна публикация может приводить к новым пересылкам и унижениям.' },
+      { label: 'Баланс сил', text: 'Силы неравны: например, группа против одного. Тому, кого травят, трудно остановить происходящее.' },
+      { label: 'Намерение', text: 'Унизить, запугать или подчинить человека, а не решить разногласие.' },
+    ],
+  },
+  {
+    title: 'Конфликт',
+    summary: 'Столкновение интересов',
+    features: [
+      { label: 'Повторяемость', text: 'Может случиться один раз или повторяться вокруг нерешённого вопроса.' },
+      { label: 'Баланс сил', text: 'Обычно у обеих сторон есть возможность высказаться и повлиять на ситуацию.' },
+      { label: 'Намерение', text: 'Отстоять свою позицию или добиться своего. Унижение не обязательно является целью.' },
+    ],
+  },
+  {
+    title: 'Ссора',
+    summary: 'Эмоциональная размолвка',
+    features: [
+      { label: 'Повторяемость', text: 'Обычно это отдельный эпизод. Например, вы резко поспорили о правилах игры.' },
+      { label: 'Баланс сил', text: 'Сам факт ссоры не говорит о равенстве сил. Важно, может ли каждый безопасно возразить.' },
+      { label: 'Намерение', text: 'Выразить злость или обиду. Резкие слова могут ранить, даже если это не было целью.' },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Что такое буллинг"
+  description="Чем буллинг отличается от конфликта и ссоры: четыре вида травли, понятные примеры и сравнение по трём признакам."
+>
+  <div class="bullying-page">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="container-custom">
+        <h1 id="page-title">Буллинг это не конфликт и не ссора</h1>
+        <p class="intro-text">
+          Если тебя снова и снова унижают, а остановить это трудно, речь может идти о буллинге травле.
+          В отличие от обычного спора, здесь используют неравенство сил, чтобы причинять вред.
+          Ты не виноват в чужой травле и можешь обратиться за поддержкой.
+        </p>
+      </div>
+    </section>
+
+    <section class="bullying-types" aria-labelledby="types-title">
+      <div class="container-custom">
+        <div class="section-intro">
+          <h2 id="types-title">Как может выглядеть травля</h2>
+          <p>Не только удары. Слова, исключение из компании и нападки в сети тоже причиняют вред.</p>
+        </div>
+        <div class="types-grid">
+          {bullyingTypes.map((type) => (
+            <article class="type-card">
+              <svg
+                class="type-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="48"
+                height="48"
+                viewBox="0 0 48 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                {type.icon.map((path) => <path d={path} />)}
+              </svg>
+              <h3>{type.title}</h3>
+              <p>{type.description}</p>
+            </article>
+          ))}
+        </div>
+        <p class="types-note">
+          Виды могут сочетаться: например, в чате могут и оскорблять, и исключать из общения.
+          Кибербуллинг описывает среду, в которой происходит травля.
+        </p>
+      </div>
+    </section>
+
+    <section class="conflict-comparison" aria-labelledby="comparison-title">
+      <div class="container-custom">
+        <div class="section-intro">
+          <h2 id="comparison-title">Буллинг, конфликт или ссора?</h2>
+          <p>
+            Посмотри на три признака вместе. Ссора может быть частью конфликта это не всегда отдельные ситуации.
+          </p>
+        </div>
+        <div class="comparison-grid">
+          {comparisons.map((comparison, index) => (
+            <article
+              class:list={['comparison-column', { 'comparison-column--bullying': index === 0 }]}
+              aria-labelledby={`comparison-${index}`}
+            >
+              <header class="comparison-heading">
+                <h3 id={`comparison-${index}`}>{comparison.title}</h3>
+                <p>{comparison.summary}</p>
+              </header>
+              <dl>
+                {comparison.features.map((feature) => (
+                  <div class="comparison-feature">
+                    <dt>{feature.label}</dt>
+                    <dd>{feature.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))}
+        </div>
+        <aside class="support-note" aria-labelledby="support-title">
+          <h3 id="support-title">Не нужно ждать, пока это повторится</h3>
+          <p>
+            Даже один случай насилия или угроз это повод обратиться к взрослому, которому ты доверяешь.
+            Тебе не нужно доказывать чужое намерение или точно определять вид происходящего, чтобы попросить помощи.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .bullying-page {
+    color: var(--color-ink);
+    background: var(--color-white);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: var(--lh-normal);
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  h1 {
+    max-width: 24ch;
+    margin: 0 0 var(--space-4);
+    font-size: var(--fs-h1);
+    line-height: var(--lh-tight);
+    letter-spacing: -0.01em;
+  }
+
+  h2 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-tight);
+  }
+
+  h3 {
+    font-size: 24px;
+    line-height: 1.35;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .page-intro {
+    padding: var(--space-8) 0 var(--space-6);
+  }
+
+  .intro-text {
+    max-width: 64ch;
+    font-size: clamp(18px, 2vw, 20px);
+  }
+
+  .bullying-types {
+    padding: var(--space-4) 0 var(--space-8);
+  }
+
+  .section-intro {
+    max-width: 70ch;
+    margin-bottom: var(--space-5);
+  }
+
+  .types-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .type-card {
+    padding: var(--space-4);
+    border: 2px solid var(--color-accent-ochre);
+    border-radius: var(--radius-md, 16px);
+    background: var(--color-white);
+    animation: fade-in var(--duration-hero) ease-out both;
+  }
+
+  .type-icon {
+    display: block;
+    margin-bottom: var(--space-4);
+    color: var(--color-ink);
+  }
+
+  .type-card h3 {
+    margin: 0 0 var(--space-2);
+    color: var(--color-accent-ochre);
+    overflow-wrap: anywhere;
+  }
+
+  .types-note {
+    max-width: 70ch;
+    margin-top: var(--space-4);
+    color: var(--color-charcoal);
+    font-size: var(--fs-ui);
+  }
+
+  .conflict-comparison {
+    padding: var(--space-7) 0;
+    background: var(--color-cream);
+  }
+
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .comparison-column {
+    min-width: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border-dark);
+    border-top: 3px solid var(--color-ink);
+    background: var(--color-white);
+  }
+
+  .comparison-column--bullying {
+    border-top-color: var(--color-accent-ochre);
+  }
+
+  .comparison-heading h3 {
+    margin: 0 0 var(--space-1);
+  }
+
+  .comparison-heading p {
+    color: var(--color-charcoal);
+    font-size: var(--fs-ui);
+  }
+
+  dl {
+    margin: var(--space-4) 0 0;
+  }
+
+  .comparison-feature {
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--color-border-dark);
+  }
+
+  .comparison-feature:last-child {
+    padding-bottom: 0;
+  }
+
+  dt {
+    margin-bottom: var(--space-1);
+    font-family: var(--font-ui);
+    font-weight: 800;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .support-note {
+    margin-top: var(--space-5);
+    padding-left: var(--space-4);
+    border-left: 3px solid var(--color-accent-ochre);
+  }
+
+  .support-note h3 {
+    margin: 0 0 var(--space-2);
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (min-width: 640px) {
+    .types-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 992px) {
+    .types-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .comparison-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .comparison-column {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 4;
+      row-gap: 0;
+    }
+
+    dl {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 3;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .page-intro {
+      padding: var(--space-6) 0 var(--space-5);
+    }
+
+    .bullying-types {
+      padding-bottom: var(--space-6);
+    }
+
+    .conflict-comparison {
+      padding: var(--space-6) 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .type-card {
+      animation: none;
+    }
+  }
+</style>

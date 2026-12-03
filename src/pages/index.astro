@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Главная" description="Здесь можно разобраться, что происходит, и выбрать следующий шаг.">
+  <section class="hero section">
+    <div class="container-custom">
+      <h1>С тобой так нельзя</h1>
+      <p class="hero-lead">
+        Если тебя унижают, исключают из компании или травят в сети 
+        ты не обязан справляться с этим в одиночку. Здесь можно разобраться 
+        и выбрать, что делать дальше.
+      </p>
+      <div class="hero-actions">
+        <a href="/recognize/" class="btn btn-primary btn-lg">Разобраться в ситуации</a>
+        <a href="/get-help/" class="btn btn-outline-dark btn-lg">Нужна помощь</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="routes section">
+    <div class="container-custom">
+      <h2>Три пути выбирай любой:</h2>
+      <div class="routes-grid">
+        <a href="/what-is-bullying/" class="route-card">
+          <h3>Что такое буллинг</h3>
+          <p>Разобраться, чем травля отличается от конфликта и ссоры</p>
+        </a>
+        <a href="/what-to-do/" class="route-card">
+          <h3>Что делать</h3>
+          <p>Конкретные действия для разных ситуаций</p>
+        </a>
+        <a href="/get-help/" class="route-card">
+          <h3>Получить помощь</h3>
+          <p>Проверенные контакты и способы связаться</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    background: var(--color-white);
+    padding: var(--space-8) 0;
+  }
+
+  .hero h1 {
+    font-size: var(--fs-display);
+    max-width: 15ch;
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-lead {
+    font-size: 20px;
+    max-width: 60ch;
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-white);
+    border: 2px solid var(--color-accent-ochre);
+    border-radius: var(--radius-xl);
+    padding: 12px 24px;
+    font-family: var(--font-ui);
+    font-weight: 700;
+    min-height: 44px;
+    transition: all var(--duration-fast) ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-accent-ochre);
+    color: var(--color-white);
+  }
+
+  .btn-outline-dark {
+    background: transparent;
+    color: var(--color-ink);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-xl);
+    padding: 12px 24px;
+    font-family: var(--font-ui);
+    font-weight: 700;
+    min-height: 44px;
+    transition: all var(--duration-fast) ease;
+  }
+
+  .btn-outline-dark:hover {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+
+  .routes {
+    background: var(--color-cream);
+  }
+
+  .routes-grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .route-card {
+    background: var(--color-white);
+    border: 2px solid var(--color-accent-ochre);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5);
+    text-decoration: none;
+    color: var(--color-black);
+    transition: transform var(--duration-normal) ease, box-shadow var(--duration-normal) ease;
+  }
+
+  .route-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    color: var(--color-black);
+  }
+
+  .route-card h3 {
+    color: var(--color-accent-ochre);
+    margin-bottom: var(--space-2);
+  }
+
+  .route-card p {
+    margin: 0;
+    font-size: var(--fs-body);
+  }
+</style>

@@ -1,0 +1,790 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const urgentContacts = [
+  {
+    phone: '8-800-2000-122',
+    href: 'tel:88002000122',
+    title: 'Детский телефон доверия',
+    description: 'Бесплатно, анонимно, круглосуточно — 24/7. Можно поговорить о том, что тебя тревожит.',
+  },
+  {
+    phone: '8-800-775-17-17',
+    href: 'tel:88007751717',
+    title: 'Горячая линия МЧС России',
+    description: 'Прямой контакт психологической службы МЧС также указан в списке ниже.',
+  },
+  {
+    phone: '112',
+    href: 'tel:112',
+    title: 'Единая служба спасения',
+    description: 'Если тебе или кому-то рядом угрожает опасность прямо сейчас. Бесплатно, круглосуточно.',
+  },
+];
+
+const organizations = [
+  {
+    name: 'Детский телефон доверия',
+    description: 'Психологическая поддержка для детей, подростков и родителей. По правилам службы можно не называть своё имя.',
+    phone: '8-800-2000-122',
+    href: 'tel:88002000122',
+    hours: 'Круглосуточно; график региональной службы может отличаться',
+    region: 'Россия, звонок направляется в службу твоего региона',
+    url: 'https://telefon-doveria.ru/about/',
+    source: 'О службе и правилах звонка',
+  },
+  {
+    name: 'Центр экстренной психологической помощи МЧС России',
+    description: 'Помощь психолога в тяжёлой ситуации. Стоимость звонка на московский номер зависит от тарифа оператора.',
+    phone: '+7 (495) 989-50-50',
+    href: 'tel:+74959895050',
+    hours: 'Круглосуточно',
+    region: 'Россия, московский номер',
+    url: 'https://psi.mchs.gov.ru/',
+    source: 'Сайт психологической службы',
+  },
+  {
+    name: 'Система-112',
+    description: 'Вызов экстренных служб при угрозе жизни, насилии или другой опасности. Оператору нужно объяснить, что случилось и где ты находишься.',
+    phone: '112',
+    href: 'tel:112',
+    hours: 'Круглосуточно, без выходных',
+    region: 'Вся Россия',
+    url: 'https://mchs.gov.ru/',
+    source: 'Сайт МЧС России',
+  },
+];
+---
+
+<Layout
+  title="Помощь"
+  description="Телефоны поддержки и экстренной помощи в России. Контакты организаций и демонстрационная форма без отправки личных данных."
+>
+  <div class="help-page" data-help-page>
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="container-custom">
+        <h1 id="page-title">Получить помощь</h1>
+        <p class="intro-text">
+          Ты можешь обратиться за поддержкой, даже если пока не знаешь, как назвать происходящее.
+          Выбери подходящий контакт, а если опасность рядом прямо сейчас позвони 112.
+        </p>
+      </div>
+    </section>
+
+    <section class="urgent-section" aria-labelledby="urgent-title">
+      <div class="container-custom">
+        <div class="urgent-notice">
+          <div class="section-intro">
+            <h2 id="urgent-title">Позвонить за поддержкой</h2>
+            <p>Эти номера для звонков из России. Если ты в другой стране, используй местные службы помощи.</p>
+          </div>
+          <ul class="urgent-list">
+            {urgentContacts.map((contact) => (
+              <li class="urgent-contact">
+                <h3>{contact.title}</h3>
+                <a class="urgent-phone" href={contact.href}>{contact.phone}</a>
+                <p>{contact.description}</p>
+              </li>
+            ))}
+          </ul>
+          <p class="urgent-note">
+            Это телефоны внешних служб, а не команды сайта. Если линия поддержки не отвечает, попробуй другой контакт.
+            При непосредственной опасности звони 112, не жди ответа через форму.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts-section" aria-labelledby="contacts-title">
+      <div class="container-custom">
+        <div class="section-intro">
+          <h2 id="contacts-title">Кто может помочь</h2>
+          <p>Скажи, что произошло и какая помощь тебе нужна. Начать можно с фразы: «Мне трудно, и я хочу с кем-то поговорить».</p>
+        </div>
+        <ul class="contacts-list">
+          {organizations.map((organization) => (
+            <li class="organization">
+              <div class="organization-description">
+                <h3>{organization.name}</h3>
+                <p>{organization.description}</p>
+                <a class="source-link" href={organization.url} rel="noreferrer">{organization.source}</a>
+              </div>
+              <dl class="organization-details">
+                <div>
+                  <dt>Телефон</dt>
+                  <dd><a class="contact-phone" href={organization.href}>{organization.phone}</a></dd>
+                </div>
+                <div>
+                  <dt>Часы работы</dt>
+                  <dd>{organization.hours}</dd>
+                </div>
+                <div>
+                  <dt>Регион</dt>
+                  <dd>{organization.region}</dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+        <p class="contacts-note">Условия и график уточняй на сайте выбранной службы. Если разговор по телефону небезопасен, попроси взрослого, которому доверяешь, помочь найти другой способ связи.</p>
+      </div>
+    </section>
+
+    <section class="feedback-section" id="feedback" aria-labelledby="feedback-title">
+      <div class="container-custom feedback-layout">
+        <div class="feedback-intro">
+          <h2 id="feedback-title">Обратная связь</h2>
+          <p class="demo-label" id="demo-notice">Форма демонстрационная</p>
+          <p>Пока Formspree не подключён, сообщение никто не получит. Здесь можно только проверить заполнение и увидеть пример отправки.</p>
+          <p class="feedback-warning">Не используй форму для срочного обращения. Для настоящей поддержки выбери телефон выше.</p>
+          <a class="privacy-link" href="#privacy">Как обрабатываются данные</a>
+        </div>
+
+        <div class="form-reveal" data-form-reveal>
+          <form class="feedback-form" data-feedback-form data-state="editing" aria-describedby="demo-notice form-status" novalidate autocomplete="off">
+            <fieldset class="form-fields" data-form-fields>
+              <legend class="visually-hidden">Демонстрационная форма обратной связи</legend>
+              <div class="field">
+                <label for="feedback-name">Как к тебе обращаться <span class="optional">(необязательно)</span></label>
+                <input id="feedback-name" name="name" type="text" maxlength="80" aria-describedby="name-hint" />
+                <p class="field-hint" id="name-hint">Можно указать только имя или оставить поле пустым.</p>
+              </div>
+
+              <div class="field">
+                <label for="feedback-email">Email <span class="required-label">(обязательно)</span></label>
+                <input id="feedback-email" name="email" type="email" inputmode="email" maxlength="254" required spellcheck="false" autocapitalize="none" aria-describedby="email-hint email-error" />
+                <p class="field-hint" id="email-hint">Например, name@example.com. Email может раскрывать твою личность.</p>
+                <p class="field-error" id="email-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="feedback-topic">Тема</label>
+                <select id="feedback-topic" name="topic">
+                  <option value="other">Другая тема</option>
+                  <option value="school">Ситуация в школе</option>
+                  <option value="online">Ситуация в интернете</option>
+                  <option value="adult">Ситуация со взрослым</option>
+                  <option value="site">Вопрос о сайте</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="feedback-message">Сообщение <span class="required-label">(обязательно)</span></label>
+                <textarea id="feedback-message" name="message" rows="6" maxlength="4000" required aria-describedby="message-hint message-error"></textarea>
+                <p class="field-hint" id="message-hint">До 4000 символов. Не указывай адрес, школу, пароли или чужие личные данные.</p>
+                <p class="field-error" id="message-error" hidden></p>
+              </div>
+
+              <div class="honeypot" aria-hidden="true" inert>
+                <label for="feedback-website">Оставь это поле пустым</label>
+                <input id="feedback-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <label class="demo-error-option" data-demo-control hidden>
+                <input type="checkbox" data-simulate-error />
+                <span>Имитировать ошибку отправки (демо)</span>
+              </label>
+            </fieldset>
+
+            <div class="form-actions">
+              <button class="submit-button" type="submit" data-submit disabled>Проверить отправку</button>
+              <span class="demo-caption">Без отправки на сервер</span>
+            </div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true" data-form-status></p>
+            <noscript>
+              <p class="no-js-note">Без JavaScript поля доступны, но проверка и демонстрация отправки не работают. Ничего не будет отправлено.</p>
+            </noscript>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy-section" id="privacy" aria-labelledby="privacy-title">
+      <div class="container-custom">
+        <div class="privacy-note">
+          <h2 id="privacy-title">Что происходит с данными</h2>
+          <p>Демонстрационная форма проверяет поля только в твоём браузере. Имя, email и сообщение не отправляются ни команде сайта, ни Formspree и не записываются сайтом в localStorage или cookies.</p>
+          <p>Email может указывать на тебя, поэтому форму с email нельзя считать анонимной. Обещание анонимности детского телефона доверия относится к звонку в ту службу, а не к этой форме.</p>
+          <p>Текст остаётся в полях открытой страницы. На общем устройстве удали введённое вручную; браузер может сохранять данные по своим настройкам.</p>
+          <p>На сайтах организаций действуют их собственные правила обработки данных. До подключения настоящей отправки здесь должны быть указаны получатель сообщений, условия и сроки их хранения.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const page = document.querySelector<HTMLElement>('[data-help-page]');
+
+  if (page) {
+    const form = page.querySelector<HTMLFormElement>('[data-feedback-form]')!;
+    const fields = form.querySelector<HTMLFieldSetElement>('[data-form-fields]')!;
+    const email = form.querySelector<HTMLInputElement>('[name="email"]')!;
+    const message = form.querySelector<HTMLTextAreaElement>('[name="message"]')!;
+    const website = form.querySelector<HTMLInputElement>('[name="website"]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const status = form.querySelector<HTMLElement>('[data-form-status]')!;
+    const simulateError = form.querySelector<HTMLInputElement>('[data-simulate-error]')!;
+    const emailError = form.querySelector<HTMLElement>('#email-error')!;
+    const messageError = form.querySelector<HTMLElement>('#message-error')!;
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let busy = false;
+
+    type FormState = 'editing' | 'validating' | 'sending' | 'success' | 'error';
+
+    function setState(state: FormState, text = '') {
+      form.dataset.state = state;
+      form.setAttribute('aria-busy', String(state === 'validating' || state === 'sending'));
+      status.textContent = text;
+      submit.textContent = state === 'sending' ? 'Демонстрация отправки…' : 'Проверить отправку';
+    }
+
+    function showFieldError(field: HTMLInputElement | HTMLTextAreaElement, error: HTMLElement, text: string) {
+      error.textContent = text;
+      error.hidden = !text;
+      if (text) {
+        field.setAttribute('aria-invalid', 'true');
+      } else {
+        field.removeAttribute('aria-invalid');
+      }
+      return !text;
+    }
+
+    function validateEmail() {
+      const value = email.value.trim();
+      const error = !value
+        ? 'Введи email, например name@example.com.'
+        : !emailPattern.test(value) || email.validity.typeMismatch || value.length > 254
+          ? 'Проверь email: нужен адрес вида name@example.com, без пробелов.'
+          : '';
+      return showFieldError(email, emailError, error);
+    }
+
+    function validateMessage() {
+      const error = !message.value.trim()
+        ? 'Напиши сообщение. Одних пробелов недостаточно.'
+        : message.value.length > 4000
+          ? 'Сократи сообщение до 4000 символов. Твой текст остаётся в поле.'
+          : '';
+      return showFieldError(message, messageError, error);
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (busy) return;
+      setState('validating', 'Проверяем поля…');
+
+      if (website.value) {
+        setState('error', 'Демонстрация остановлена защитой от автоматического заполнения. Ничего не отправлено.');
+        return;
+      }
+
+      const emailValid = validateEmail();
+      const messageValid = validateMessage();
+      if (!emailValid || !messageValid) {
+        setState('error', 'Проверь отмеченные поля. Введённый текст сохранён в форме.');
+        (emailValid ? message : email).focus();
+        return;
+      }
+
+      const shouldFail = simulateError.checked;
+      busy = true;
+      fields.disabled = true;
+      submit.disabled = true;
+      setState('sending', 'Имитируем отправку. Данные остаются в браузере…');
+      try {
+        await new Promise<void>((resolve, reject) => {
+          window.setTimeout(() => {
+            if (shouldFail) {
+              reject(new Error('Demo submission error'));
+            } else {
+              resolve();
+            }
+          }, 1000);
+        });
+        setState('success', 'Демонстрация завершена успешно. Сообщение не отправлено, никто его не получит. Для помощи используй контакты выше.');
+      } catch {
+        setState('error', 'Это демонстрационная ошибка отправки. Ничего не отправлено, текст остался в полях. Сними отметку «Имитировать ошибку» и попробуй снова.');
+      } finally {
+        busy = false;
+        fields.disabled = false;
+        submit.disabled = false;
+      }
+    });
+
+    form.addEventListener('input', (event) => {
+      if (busy) return;
+      if (event.target === email && email.hasAttribute('aria-invalid')) validateEmail();
+      if (event.target === message && message.hasAttribute('aria-invalid')) validateMessage();
+      if (form.dataset.state !== 'editing') setState('editing');
+    });
+
+    form.addEventListener('change', () => {
+      if (!busy && form.dataset.state !== 'editing') setState('editing');
+    });
+
+    submit.disabled = false;
+    form.querySelector<HTMLElement>('[data-demo-control]')!.hidden = false;
+
+    const reveal = page.querySelector<HTMLElement>('[data-form-reveal]')!;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if ('IntersectionObserver' in window && !reducedMotion.matches) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          reveal.classList.remove('reveal-pending');
+          observer.unobserve(reveal);
+        });
+      }, { threshold: 0.05 });
+      reveal.classList.add('reveal-pending');
+      observer.observe(reveal);
+    }
+  }
+</script>
+
+<style>
+  .help-page {
+    color: var(--color-ink);
+    background: var(--color-white);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: var(--lh-normal);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  h1 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--fs-h1);
+    line-height: var(--lh-tight);
+  }
+
+  h2 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-tight);
+  }
+
+  h3 {
+    margin: 0 0 var(--space-2);
+    font-size: 24px;
+    line-height: 1.35;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: var(--color-ink);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-focus-blue);
+    outline-offset: 4px;
+    box-shadow: none;
+  }
+
+  .page-intro {
+    padding: var(--space-8) 0 var(--space-6);
+  }
+
+  .intro-text {
+    max-width: 64ch;
+    font-size: clamp(18px, 2vw, 20px);
+  }
+
+  .section-intro {
+    max-width: 70ch;
+    margin-bottom: var(--space-5);
+  }
+
+  .urgent-section {
+    padding: var(--space-4) 0 var(--space-7);
+  }
+
+  .urgent-notice {
+    padding: var(--space-5);
+    order: 2px solid var(--color-accent-ochre);
+    border-radius: var(--radius-md);
+}
+
+  .urgent-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .urgent-contact {
+    min-width: 0;
+  }
+
+  .urgent-contact h3 {
+    font-size: 20px;
+  }
+
+  .urgent-phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: var(--space-1) 0 var(--space-3);
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 800;
+    line-height: 1.35;
+    white-space: nowrap;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .urgent-contact p,
+  .urgent-note,
+  .contacts-note {
+    color: var(--color-charcoal);
+    font-size: var(--fs-ui);
+  }
+
+  .urgent-note {
+    max-width: 80ch;
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-dark);
+  }
+
+  .contacts-section {
+    padding: var(--space-4) 0 var(--space-8);
+  }
+
+  .contacts-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .organization {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--color-border-dark);
+  }
+
+  .source-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-2);
+    font-size: var(--fs-ui);
+  }
+
+  .organization-details {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  dt {
+    margin-bottom: var(--space-1);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 800;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .contact-phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .contacts-note {
+    margin-top: var(--space-3);
+  }
+
+  .feedback-section {
+    padding: var(--space-7) 0;
+    background: var(--color-cream);
+    scroll-margin-top: 120px;
+  }
+
+  .feedback-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .demo-label {
+    display: inline-block;
+    margin: var(--space-1) 0 var(--space-4);
+    padding: var(--space-1) var(--space-2);
+    border: 2px solid var(--color-accent-ochre);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 800;
+  }
+
+  .feedback-warning {
+    margin-top: var(--space-4);
+    font-weight: 700;
+  }
+
+  .privacy-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-3);
+    font-size: var(--fs-ui);
+  }
+
+  .form-fields {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .field label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-family: var(--font-ui);
+    font-weight: 800;
+  }
+
+  .optional,
+  .required-label {
+    font-size: var(--fs-ui);
+    font-weight: 400;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    color: var(--color-ink);
+    background: var(--color-white);
+    font: inherit;
+  }
+
+  .field select {
+    padding-right: var(--space-5);
+  }
+
+  .field textarea {
+    min-height: 180px;
+    resize: vertical;
+  }
+
+  .field [aria-invalid='true'] {
+    border-width: 2px;
+  }
+
+  .field-hint,
+  .field-error {
+    margin-top: var(--space-1);
+    font-size: var(--fs-ui);
+  }
+
+  .field-hint {
+    color: var(--color-charcoal);
+  }
+
+  .field-error {
+    font-weight: 700;
+  }
+
+  .honeypot {
+    display: none;
+  }
+
+  .demo-error-option {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-2) 0;
+    font-size: var(--fs-ui);
+    cursor: pointer;
+  }
+
+  .demo-error-option input {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--color-ink);
+  }
+
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .submit-button {
+    min-height: 48px;
+    padding: var(--space-2) var(--space-4);
+    border: 2px solid var(--color-accent-ochre);
+    border-radius: var(--radius-xl);
+    color: var(--color-white);
+    background: var(--color-black);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 700;
+    line-height: var(--lh-normal);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) ease;
+  }
+
+  .submit-button:hover:not(:disabled) {
+    background: var(--color-accent-ochre);
+  }
+
+  .submit-button:disabled {
+    cursor: not-allowed;
+  }
+
+  .demo-caption,
+  .no-js-note {
+    color: var(--color-charcoal);
+    font-size: var(--fs-ui);
+  }
+
+  .form-status:not(:empty),
+  .no-js-note {
+    margin-top: var(--space-4);
+    padding: var(--space-3);
+    border-left: 3px solid var(--color-accent-ochre);
+    background: var(--color-white);
+  }
+
+  .privacy-section {
+    padding: var(--space-7) 0 var(--space-8);
+    scroll-margin-top: 120px;
+  }
+
+  .privacy-note {
+    max-width: 72ch;
+  }
+
+  .privacy-note p + p {
+    margin-top: var(--space-3);
+  }
+
+  .form-reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity var(--duration-hero) ease, transform var(--duration-hero) ease;
+  }
+
+  .form-reveal.reveal-pending:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  @media (max-width: 991px) {
+    .urgent-list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .urgent-contact + .urgent-contact {
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-border-dark);
+    }
+
+    .urgent-phone {
+      font-size: 32px;
+    }
+
+    .feedback-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+  }
+
+  @media (max-width: 639px) {
+    .page-intro {
+      padding: var(--space-6) 0 var(--space-5);
+    }
+
+    .urgent-section {
+      padding-bottom: var(--space-6);
+    }
+
+    .urgent-notice {
+      padding: var(--space-4) var(--space-3);
+    }
+
+    .urgent-phone {
+      font-size: clamp(24px, 7.5vw, 32px);
+    }
+
+    .organization {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .contacts-section,
+    .privacy-section {
+      padding-bottom: var(--space-6);
+    }
+
+    .feedback-section,
+    .privacy-section {
+      padding-top: var(--space-6);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .form-reveal,
+    .form-reveal.reveal-pending:not(:focus-within) {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .submit-button {
+      transition: none;
+    }
+  }
+</style>

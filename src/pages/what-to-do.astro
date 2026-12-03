@@ -1,0 +1,602 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const categories = [
+  { id: 'school', label: 'В школе' },
+  { id: 'online', label: 'В интернете' },
+  { id: 'adult', label: 'От взрослого' },
+];
+
+const advice = [
+  {
+    id: 'school-pushing',
+    category: 'school',
+    categoryLabel: 'В школе',
+    situation: 'Тебя толкают и не дают пройти',
+    actions: [
+      'Если можешь, отойди туда, где есть другие люди.',
+      'Позови учителя или другого взрослого рядом. Скажи: «Мне не дают уйти. Помогите».',
+      'Когда окажешься в безопасности, расскажи взрослому, которому доверяешь, что произошло.',
+    ],
+  },
+  {
+    id: 'class-chat',
+    category: 'online',
+    categoryLabel: 'В интернете',
+    situation: 'Тебя обзывают в чате класса',
+    actions: [
+      'Если безопасно, сделай скриншоты с датой и именами аккаунтов.',
+      'Не отвечай на оскорбления. Отправь жалобу и заблокируй тех, кто пишет.',
+      'Расскажи взрослому, которому доверяешь. Попроси помочь остановить травлю.',
+    ],
+  },
+  {
+    id: 'teacher-humiliation',
+    category: 'adult',
+    categoryLabel: 'От взрослого',
+    situation: 'Учитель унижает тебя перед классом',
+    actions: [
+      'После урока запиши, что было сказано, когда и кто это слышал.',
+      'Расскажи другому взрослому, которому доверяешь: например, родителю или школьному психологу.',
+      'Попроси его пойти с тобой к администрации школы. Не нужно идти одному.',
+    ],
+  },
+  {
+    id: 'school-belongings',
+    category: 'school',
+    categoryLabel: 'В школе',
+    situation: 'Твои вещи прячут или портят',
+    actions: [
+      'Не пытайся отобрать вещи силой, если это опасно.',
+      'Позови учителя. Скажи, что забрали, и попроси помочь вернуть вещи.',
+      'Когда безопасно, запиши дату и сфотографируй повреждения. Покажи это взрослому, которому доверяешь.',
+    ],
+  },
+  {
+    id: 'shared-photos',
+    category: 'online',
+    categoryLabel: 'В интернете',
+    situation: 'Твои фото распространяют без согласия',
+    actions: [
+      'Если безопасно, сохрани ссылку и имя аккаунта. Не пересылай фото дальше.',
+      'Пожалуйся на публикацию через инструменты платформы и попроси её удалить.',
+      'Обратись к взрослому, которому доверяешь. Попроси помочь с жалобой и защитой аккаунта.',
+    ],
+  },
+  {
+    id: 'adult-threats',
+    category: 'adult',
+    categoryLabel: 'От взрослого',
+    situation: 'Взрослый угрожает тебе и требует молчать',
+    actions: [
+      'Если можешь, перейди в безопасное место, где есть другие люди.',
+      'Расскажи другому взрослому, которому доверяешь. Если тебя не услышали, обратись к ещё одному.',
+      'Если опасность прямо сейчас, обратись в местную экстренную службу. Не жди доказательств.',
+    ],
+  },
+];
+
+const conversationStarters = [
+  'Мне нужна помощь. В школе меня постоянно задевают, и мне трудно это остановить. Пожалуйста, выслушай меня.',
+  'В чате меня оскорбляют. Я не хочу отвечать угрозами. Помоги мне пожаловаться и решить, что делать дальше.',
+  'Мне страшно из-за того, как со мной обращается взрослый. Пожалуйста, побудь со мной и помоги найти безопасный выход.',
+];
+---
+
+<Layout
+  title="Что делать"
+  description="Конкретные действия при травле в школе, в интернете и со стороны взрослого. Шесть ситуаций и готовые фразы для разговора."
+>
+  <div class="advice-page" data-advice-page>
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="container-custom">
+        <h1 id="page-title">Что делать</h1>
+        <p class="intro-text">
+          Выбери похожую ситуацию и посмотри, какой безопасный шаг ты можешь сделать сейчас.
+          Тебе не нужно решать всё в одиночку: ниже есть действия и готовые фразы для разговора со взрослым, которому ты доверяешь.
+        </p>
+      </div>
+    </section>
+
+    <section class="situations-section" aria-labelledby="situations-title">
+      <div class="container-custom">
+        <div class="section-intro">
+          <h2 id="situations-title">Найди похожую ситуацию</h2>
+          <p>Сначала позаботься о безопасности. При угрозах или насилии не жди, пока это повторится.</p>
+        </div>
+
+        <div class="situation-filters" role="group" aria-label="Выделить ситуации по теме" data-filters hidden>
+          {categories.map((category) => (
+            <button
+              class="filter-button"
+              type="button"
+              data-filter={category.id}
+              aria-pressed="false"
+              aria-controls="advice-grid"
+            >
+              {category.label}
+            </button>
+          ))}
+        </div>
+        <p class="filter-status" role="status" aria-live="polite" data-filter-status hidden></p>
+        <noscript>
+          <p class="fallback-note">Без JavaScript все советы видны под ситуациями. Переключатели и переворот карточек недоступны.</p>
+        </noscript>
+
+        <div class="advice-grid" id="advice-grid">
+          {advice.map((item) => (
+            <article class="advice-card" data-category={item.category}>
+              <div class="card-fallback" data-card-fallback>
+                <p class="category-label">{item.categoryLabel}</p>
+                <h3>{item.situation}</h3>
+                <noscript>
+                  <p class="fallback-title">Что сделать</p>
+                  <ol class="fallback-actions">
+                    {item.actions.map((action) => <li>{action}</li>)}
+                  </ol>
+                </noscript>
+              </div>
+
+              <button
+                class="flip-card"
+                type="button"
+                data-flip-card
+                data-situation={item.situation}
+                aria-label={`Посмотреть совет: ${item.situation}`}
+                aria-expanded="false"
+                aria-controls={`advice-${item.id}`}
+                hidden
+              >
+                <span class="card-inner">
+                  <span class="card-face card-face--front" data-card-front>
+                    <span class="card-meta">
+                      <span class="category-label">{item.categoryLabel}</span>
+                      <span class="match-note" data-match-note aria-hidden="true">Выбранная тема</span>
+                    </span>
+                    <span class="situation-title">{item.situation}</span>
+                    <span class="card-hint">Посмотреть совет</span>
+                  </span>
+                  <span class="card-face card-face--back" data-card-back id={`advice-${item.id}`} aria-hidden="true">
+                    <span class="card-meta">
+                      <span class="category-label">{item.categoryLabel}</span>
+                      <span class="match-note" data-match-note aria-hidden="true">Выбранная тема</span>
+                    </span>
+                    <span class="advice-title">Что сделать</span>
+                    <span class="action-list" id={`steps-${item.id}`}>
+                      {item.actions.map((action, index) => (
+                        <span class="action-step">
+                          <span class="step-number" aria-hidden="true">{index + 1}.</span>
+                          <span>{action}</span>
+                        </span>
+                      ))}
+                    </span>
+                    <span class="card-hint">Вернуться к ситуации</span>
+                  </span>
+                </span>
+              </button>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="conversation-section" aria-labelledby="conversation-title">
+      <div class="container-custom">
+        <div class="section-intro">
+          <h2 id="conversation-title">Что сказать взрослому</h2>
+          <p>Можно начать с одной из этих фраз или показать её на экране. Не обязательно сразу рассказывать всё.</p>
+        </div>
+        <div class="conversation-grid">
+          {conversationStarters.map((phrase) => (
+            <blockquote class="conversation-phrase">
+              <p>«{phrase}»</p>
+            </blockquote>
+          ))}
+        </div>
+        <p class="conversation-note">
+          Если тебя не услышали, обратись к другому взрослому. Ты не виноват в том, что с тобой так обращаются.
+        </p>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const page = document.querySelector<HTMLElement>('[data-advice-page]');
+
+  if (page) {
+    const cards = Array.from(page.querySelectorAll<HTMLElement>('[data-category]'));
+    const filters = page.querySelector<HTMLElement>('[data-filters]')!;
+    const filterButtons = Array.from(filters.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const filterStatus = page.querySelector<HTMLElement>('[data-filter-status]')!;
+
+    cards.forEach((card) => {
+      const button = card.querySelector<HTMLButtonElement>('[data-flip-card]')!;
+      const front = button.querySelector<HTMLElement>('[data-card-front]')!;
+      const back = button.querySelector<HTMLElement>('[data-card-back]')!;
+      const steps = back.querySelector<HTMLElement>('.action-list')!;
+      const fallback = card.querySelector<HTMLElement>('[data-card-fallback]')!;
+
+      button.addEventListener('click', () => {
+        const expanded = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(expanded));
+        button.setAttribute('aria-label', `${expanded ? 'Вернуться к ситуации' : 'Посмотреть совет'}: ${button.dataset.situation}`);
+        front.setAttribute('aria-hidden', String(expanded));
+        back.setAttribute('aria-hidden', String(!expanded));
+        if (expanded) {
+          button.setAttribute('aria-describedby', steps.id);
+        } else {
+          button.removeAttribute('aria-describedby');
+        }
+      });
+
+      fallback.hidden = true;
+      button.hidden = false;
+    });
+
+    function selectCategory(activeButton: HTMLButtonElement) {
+      const category = activeButton.dataset.filter;
+      filterButtons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button === activeButton));
+      });
+      let count = 0;
+      cards.forEach((card) => {
+        const matches = card.dataset.category === category;
+        card.dataset.highlighted = String(matches);
+        if (matches) count += 1;
+        card.querySelectorAll<HTMLElement>('[data-match-note]').forEach((note) => {
+          note.setAttribute('aria-hidden', String(!matches));
+        });
+      });
+      filterStatus.textContent = `${activeButton.textContent?.trim()}: выделены ${count} из ${cards.length} карточек. Все ситуации остаются доступны.`;
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => selectCategory(button));
+    });
+    selectCategory(filterButtons[0]);
+    filters.hidden = false;
+    filterStatus.hidden = false;
+  }
+</script>
+
+<style>
+  .advice-page {
+    color: var(--color-ink);
+    background: var(--color-white);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: var(--lh-normal);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  .situation-title,
+  .advice-title {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  h1 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--fs-h1);
+    line-height: var(--lh-tight);
+  }
+
+  h2 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-tight);
+  }
+
+  h3,
+  .situation-title,
+  .advice-title {
+    font-size: 24px;
+    line-height: 1.35;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .page-intro {
+    padding: var(--space-8) 0 var(--space-6);
+  }
+
+  .intro-text {
+    max-width: 64ch;
+    font-size: clamp(18px, 2vw, 20px);
+  }
+
+  .situations-section {
+    padding: var(--space-4) 0 var(--space-7);
+  }
+
+  .section-intro {
+    max-width: 70ch;
+    margin-bottom: var(--space-5);
+  }
+
+  .situation-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .filter-button {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-pill);
+    color: var(--color-ink);
+    background: var(--color-white);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 700;
+    line-height: var(--lh-normal);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+  }
+
+  .filter-button:hover {
+    border-color: var(--color-ink);
+  }
+
+  .filter-button[aria-pressed='true'] {
+    border-color: var(--color-ink);
+    background: var(--color-accent-ochre);
+  }
+
+  .filter-status {
+    margin: var(--space-3) 0 var(--space-5);
+    color: var(--color-charcoal);
+    font-size: var(--fs-ui);
+  }
+
+  .advice-grid,
+  .conversation-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .advice-card {
+    min-width: 0;
+    border-radius: var(--radius-md);
+    transition: transform var(--duration-normal) ease;
+  }
+
+  .flip-card {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    color: var(--color-ink);
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    perspective: 1200px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .flip-card:focus-visible,
+  .filter-button:focus-visible {
+    outline: 2px solid var(--color-focus-blue);
+    outline-offset: 4px;
+    box-shadow: none;
+    border-radius: var(--radius-md);
+  }
+
+  .filter-button:focus-visible {
+    border-radius: var(--radius-pill);
+  }
+
+  .card-inner {
+    display: grid;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform var(--duration-slow) ease;
+  }
+
+  .flip-card[aria-expanded='true'] .card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .card-face,
+  .card-fallback {
+    padding: var(--space-4);
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+  }
+
+  .card-face {
+    display: flex;
+    flex-direction: column;
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 360px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: border-color var(--duration-fast) ease;
+  }
+
+  .card-face--back {
+    transform: rotateY(180deg);
+    background: var(--color-cream);
+  }
+
+  .advice-card[data-highlighted='true'] .card-face {
+    border-color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .category-label,
+  .match-note {
+    color: var(--color-charcoal);
+    font-family: var(--font-ui);
+    font-size: var(--fs-caption);
+    line-height: var(--lh-normal);
+  }
+
+  .match-note {
+    visibility: hidden;
+    font-weight: 800;
+  }
+
+  .advice-card[data-highlighted='true'] .match-note {
+    visibility: visible;
+  }
+
+  .situation-title,
+  .advice-title {
+    display: block;
+    margin-bottom: var(--space-4);
+  }
+
+  .card-hint {
+    display: block;
+    margin-top: auto;
+    padding-top: var(--space-5);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .action-list {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .action-step {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-1);
+  }
+
+  .step-number {
+    flex: 0 0 1.25em;
+    font-weight: 700;
+  }
+
+  .card-fallback .category-label {
+    margin-bottom: var(--space-4);
+  }
+
+  .fallback-title {
+    margin-top: var(--space-4);
+    font-family: var(--font-ui);
+    font-weight: 800;
+  }
+
+  .fallback-actions {
+    margin: var(--space-2) 0 0;
+    padding-left: var(--space-4);
+  }
+
+  .fallback-actions li + li {
+    margin-top: var(--space-2);
+  }
+
+  .fallback-note {
+    margin-bottom: var(--space-5);
+    color: var(--color-charcoal);
+    font-size: var(--fs-ui);
+  }
+
+  .conversation-section {
+    padding: var(--space-4) 0 var(--space-8);
+  }
+
+  .conversation-phrase {
+    margin: 0;
+    padding: var(--space-5) var(--space-4);
+    border-radius: var(--radius-md);
+    background: #F7F7F7;
+    background: var(--color-cream);
+}
+
+  .conversation-note {
+    margin-top: var(--space-4);
+    color: var(--color-charcoal);
+    font-size: var(--fs-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .advice-card:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  @media (min-width: 640px) {
+    .advice-grid,
+    .conversation-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 992px) {
+    .advice-grid,
+    .conversation-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .page-intro {
+      padding: var(--space-6) 0 var(--space-5);
+    }
+
+    .situations-section {
+      padding-bottom: var(--space-6);
+    }
+
+    .conversation-section {
+      padding-bottom: var(--space-6);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .advice-card,
+    .advice-card:hover,
+    .card-inner,
+    .flip-card[aria-expanded='true'] .card-inner,
+    .card-face--back {
+      transform: rotateY(180deg);
+      background: #F7F7F7;
+      background: var(--color-cream);
+    } 
+
+    .flip-card[aria-expanded='false'] .card-face--back,
+    .flip-card[aria-expanded='true'] .card-face--front {
+      visibility: hidden;
+    }
+
+    .card-face,
+    .filter-button {
+      transition: none;
+    }
+  }
+</style>
